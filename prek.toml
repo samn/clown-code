@@ -1,0 +1,18 @@
+#:schema https://www.schemastore.org/prek.json
+
+[[repos]]
+repo = "builtin"
+hooks = [
+    { id = "trailing-whitespace" },
+    { id = "end-of-file-fixer" },
+    { id = "check-added-large-files" },
+]
+
+[[repos]]
+repo = "local"
+hooks = [
+    { id = "go-build", name = "go build", entry = "go build ./...", language = "system", pass_filenames = false, stages = ["pre-commit"] },
+    { id = "go-fmt", name = "go fmt", entry = "gofmt -l -w", language = "system", types = ["go"], stages = ["pre-commit"] },
+    { id = "go-vet", name = "go vet", entry = "go vet ./...", language = "system", pass_filenames = false, stages = ["pre-commit"] },
+    { id = "go-test", name = "go test", entry = "go test ./...", language = "system", pass_filenames = false, stages = ["pre-commit"] },
+]
